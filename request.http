@@ -1,0 +1,196 @@
+@baseUrl = http://localhost:3000/api
+@token = <paste_token_here>
+
+###############################################
+# AUTH
+###############################################
+
+### Register - Patient
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "dane@example.com",
+  "password": "password123",
+  "fullName": "Dane Johnson",
+  "role": "Patient"
+}
+
+### Register - Respondent
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "responder@example.com",
+  "password": "password123",
+  "fullName": "Jane Smith",
+  "role": "Respondent",
+  "license": "LIC-2024-001",
+  "organization": "City Emergency Services"
+}
+
+### Register - Admin
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123",
+  "fullName": "Admin User",
+  "role": "Admin"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "patient@example.com",
+  "password": "password123"
+}
+
+###############################################
+# USERS
+###############################################
+
+### Get My Profile
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{token}}
+
+### Update My Profile
+PUT {{baseUrl}}/users/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "John Doe Updated",
+  "license": "LIC-2024-999",
+  "organization": "Health Corp"
+}
+
+### Get All Users (Admin only)
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Delete User (Admin only)
+DELETE {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+
+###############################################
+# PATIENTS
+###############################################
+
+### Get My Patient Profile (Patient only)
+GET {{baseUrl}}/patients/me
+Authorization: Bearer {{token}}
+
+### Update My Patient Profile (Patient only)
+PUT {{baseUrl}}/patients/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "age": 28,
+  "bloodType": "O+",
+  "emergencyContact": "+1234567890",
+  "medicalNotes": "Allergic to penicillin",
+  "riskLevel": "High Risk"
+}
+
+### Get All Patients (Admin, Respondent)
+GET {{baseUrl}}/patients
+Authorization: Bearer {{token}}
+
+### Get Patient by ID (Admin, Respondent)
+GET {{baseUrl}}/patients/1
+Authorization: Bearer {{token}}
+
+###############################################
+# RESPONDERS
+###############################################
+
+### Get My Responder Profile (Respondent only)
+GET {{baseUrl}}/responders/me
+Authorization: Bearer {{token}}
+
+### Update My Responder Profile (Respondent only)
+PUT {{baseUrl}}/responders/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "ONLINE",
+  "bio": "Certified paramedic with 5 years of experience",
+  "expertise": ["CPR", "Trauma Care", "First Aid"],
+  "age": "32",
+  "latitude": 14.59950,
+  "longitude": 120.98422
+}
+
+### Get Online Responders (Any)
+GET {{baseUrl}}/responders/online
+Authorization: Bearer {{token}}
+
+### Get All Responders (Admin only)
+GET {{baseUrl}}/responders
+Authorization: Bearer {{token}}
+
+###############################################
+# CASES
+###############################################
+
+### Create Case (Patient only)
+POST {{baseUrl}}/cases
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "patientName": "John Doe",
+  "riskLevel": "High",
+  "location": "123 Main St, Manila",
+  "notes": "Patient is experiencing chest pain and difficulty breathing"
+}
+
+### Get My Cases (Patient only)
+GET {{baseUrl}}/cases/my
+Authorization: Bearer {{token}}
+
+### Get All Cases (Admin, Respondent)
+GET {{baseUrl}}/cases
+Authorization: Bearer {{token}}
+
+### Get Case by ID (Any)
+GET {{baseUrl}}/cases/1
+Authorization: Bearer {{token}}
+
+### Update Case Status - Accept (Admin, Respondent)
+PUT {{baseUrl}}/cases/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS",
+  "assignedResponderId": 2
+}
+
+### Update Case Status - Complete (Admin, Respondent)
+PUT {{baseUrl}}/cases/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
+
+### Update Case Status - Cancel (Admin, Respondent)
+PUT {{baseUrl}}/cases/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "CANCELLED"
+}
+
+### Delete Case (Admin only)
+DELETE {{baseUrl}}/cases/1
+Authorization: Bearer {{token}}
